@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens. The site is dark-first (a deliberate fintech choice —
+ * TradingView, Linear, Vercel). `:root` and `.dark` share the same values;
+ * a light theme can be added later by overriding `:root` alone.
+ */
+@layer base {
+  :root,
+  .dark {
+    --background: 240 7% 4%;
+    --foreground: 220 14% 96%;
+
+    --card: 240 6% 6.5%;
+    --card-foreground: 220 14% 96%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 160 90% 96%;
+
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 240 5% 11%;
+    --muted-foreground: 240 5% 62%;
+
+    --accent: 240 5% 13%;
+    --accent-foreground: 220 14% 96%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 6% 14%;
+    --input: 240 6% 16%;
+    --ring: 160 84% 39%;
+
+    --profit: 160 84% 45%;
+    --loss: 0 72% 58%;
+    --gold: 42 76% 58%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Frosted panel — used sparingly (nav, feature cards). */
+  .glass {
+    @apply border border-white/[0.06] bg-white/[0.03] backdrop-blur-xl;
+  }
+
+  /* Faint dot grid backdrop for hero/section backgrounds. */
+  .bg-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      hsl(var(--foreground) / 0.05) 1px,
+      transparent 0
+    );
+    background-size: 32px 32px;
+  }
+
+  /* Muted-emerald radial glow anchored to the top of a section. */
+  .glow-top {
+    background: radial-gradient(
+      600px circle at 50% 0%,
+      hsl(var(--primary) / 0.09),
+      transparent 70%
+    );
+  }
+
+  /* Gradient headline text. */
+  .text-gradient {
+    @apply bg-gradient-to-b from-white via-white to-white/50 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Accessible focus ring everywhere, keyboard-only. */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
